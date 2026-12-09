@@ -136,7 +136,9 @@ the field.
 ## Related
 
 - [`docs/configuration.md`](docs/configuration.md) — entry settings
+- [`docs/shared-credentials.md`](docs/shared-credentials.md) — why this repo holds no credential, and where they live
 - [`docs/pages-actions-migration.md`](docs/pages-actions-migration.md) — the optional Actions deployment
+- [`CHANGELOG.md`](CHANGELOG.md) — what changed and when
 - [WhosNearbyBot](https://github.com/mileschan852/WhosNearbyBot) — the app and its full documentation
 
 ## Licence
