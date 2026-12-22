@@ -43,7 +43,7 @@ by design: a second copy of `App.tsx` would drift.
 | Default gender / seeking | `man` / `women` | `man` / `men` |
 | Identity locked after setup | no | **yes** (`lockIdentity: true`) |
 | Non-VIP search | open | locked to men (`hkmoMenOnly`) |
-| Served from | Pages + a Vercel mirror | Pages only |
+| Served from | Pages only | Pages only |
 | Source in this repo | the bundle itself | a page that loads the bundle |
 
 Everything else — the grid, map, daily swipe, filters, wheel, flying messages,

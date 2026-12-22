@@ -16,6 +16,7 @@
       "id": "hkmo-date",
       "label": "HKMO Date",
       "botKey": "botA",
+      "profileMode": "hkmodate",
       "chatUrl": "https://t.me/hkmochat",
       "useConfiguredLabelForHeader": true,
       "modules": {
