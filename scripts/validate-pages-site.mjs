@@ -42,6 +42,36 @@ async function main() {
   if (photify?.url !== "https://t.me/PhotifyAIOfficialBot?start=referral_1231127407") {
     errors.push("config.json must keep the approved Photify bot link.");
   }
+
+  // Audit 2026-12-22: check what the README claims the validator checks.
+  const KNOWN_MODULES = new Set(["gridFilter", "map", "starWheel", "starRaffle", "flyingMessage"]);
+  if (!hkmoEntry) errors.push("config.json must define the hkmo-date entry.");
+  if (config.defaultEntryId !== "hkmo-date" || !config.entries?.[config.defaultEntryId]) {
+    errors.push("config.json defaultEntryId must resolve to an existing entry.");
+  }
+  if (config.startParamEntries?.[config.defaultStartParam] !== config.defaultEntryId) {
+    errors.push("config.json defaultStartParam must map to the default entry.");
+  }
+  if (hkmoEntry?.id !== "hkmo-date") errors.push("hkmo-date entry id must stay hkmo-date.");
+  if (hkmoEntry?.botKey !== "botA") errors.push("hkmo-date botKey must stay botA.");
+  if (hkmoEntry?.profileMode !== "hkmodate") errors.push("hkmo-date profileMode must be explicit: hkmodate.");
+  if (hkmoEntry?.chatUrl !== "https://t.me/hkmochat") errors.push("hkmo-date chatUrl must stay https://t.me/hkmochat.");
+  for (const [key, value] of Object.entries(hkmoEntry?.modules ?? {})) {
+    if (!KNOWN_MODULES.has(key)) errors.push(`Unknown module key in config.json: ${key}.`);
+    if (typeof value !== "boolean") errors.push(`Module ${key} must be a boolean.`);
+  }
+  const busta = starMenuItems.find((item) => item?.id === "busta");
+  if (busta?.url !== "https://t.me/bustagift_xbot/app?startapp=pal1231127407") {
+    errors.push("config.json must use the approved Busta link.");
+  }
+  if (typeof manifest.name !== "string" || !manifest.name) {
+    errors.push("tonconnect-manifest.json must declare a name.");
+  }
+  const setup = hkmoEntry?.profileSetup ?? {};
+  if (setup.lockIdentity !== true || setup.defaultGender !== "man" || setup.defaultSeeking !== "men") {
+    errors.push("hkmo-date profileSetup must keep lockIdentity and man/men defaults.");
+  }
+
   if (!indexHtml.includes("<title>HKMO Date</title>")) {
     errors.push("docs/index.html must retain the HKMO Date page title.");
   }
